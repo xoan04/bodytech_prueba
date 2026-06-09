@@ -1,3 +1,4 @@
+import 'package:bodytech/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Efecto shimmer reutilizable para skeletons.
@@ -38,8 +39,8 @@ class _ShimmerBoxState extends State<ShimmerBox>
 
   @override
   Widget build(BuildContext context) {
-    final base = Colors.grey.shade300;
-    final highlight = Colors.grey.shade100;
+    final base = AppColors.surfaceContainerHigh;
+    final highlight = AppColors.surfaceContainerLowest;
 
     return AnimatedBuilder(
       animation: _controller,

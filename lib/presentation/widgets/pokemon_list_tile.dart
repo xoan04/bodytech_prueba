@@ -1,3 +1,5 @@
+import 'package:bodytech/core/theme/app_colors.dart';
+import 'package:bodytech/core/theme/app_text_styles.dart';
 import 'package:bodytech/domain/entities/pokemon_list_item.dart';
 import 'package:flutter/material.dart';
 
@@ -13,20 +15,25 @@ class PokemonListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return Material(
+      color: AppColors.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         onTap: onTap,
         leading: CircleAvatar(
-          backgroundColor: Colors.grey.shade100,
+          backgroundColor: AppColors.surfaceContainerHighest,
           backgroundImage: NetworkImage(pokemon.imageUrl),
         ),
         title: Text(
           pokemon.name[0].toUpperCase() + pokemon.name.substring(1),
-          style: const TextStyle(fontWeight: FontWeight.w600),
+          style: AppTextStyles.titleLg,
         ),
-        subtitle: Text('#${pokemon.id.toString().padLeft(3, '0')}'),
-        trailing: const Icon(Icons.chevron_right),
+        subtitle: Text(
+          '#${pokemon.id.toString().padLeft(3, '0')}',
+          style: AppTextStyles.labelLg,
+        ),
+        trailing: Icon(Icons.chevron_right, color: AppColors.primary),
       ),
     );
   }

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Charizard | Pokédex Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#213145",
+                    "error-container": "#ffdad6",
+                    "on-background": "#0b1c30",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-container": "#6cf8bb",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-container": "#b55d00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-fixed": "#6ffbbe",
+                    "outline": "#767586",
+                    "on-surface-variant": "#464554",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "surface-tint": "#494bd6",
+                    "on-surface": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "tertiary": "#904900",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed": "#07006c",
+                    "surface-container": "#e5eeff",
+                    "primary-container": "#6063ee",
+                    "surface-container-high": "#dce9ff",
+                    "surface": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#301400",
+                    "secondary": "#006c49",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "on-secondary-container": "#00714d",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed": "#ffdcc5",
+                    "inverse-primary": "#c0c1ff",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c7c4d7",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "primary": "#4648d4",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "on-primary-container": "#fffbff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary-fixed": "#e1e0ff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "unit": "4px",
+                    "container-padding": "20px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.5px", "fontWeight": "700"}],
+                    "label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-1px", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .pokemon-fire-gradient {
+            background: linear-gradient(135deg, #FF5F6D 0%, #FFC371 100%);
+        }
+        .stat-bar-fill {
+            transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .fire-glow {
+            filter: drop-shadow(0 10px 20px rgba(255, 95, 109, 0.4));
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top AppBar (Task-Focused - Suppressed standard shell, custom implementation) -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-container-padding pt-4 pb-2 transition-all duration-300" id="top-nav">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/30 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/30 transition-colors" id="favorite-btn">
+<span class="material-symbols-outlined" id="heart-icon">favorite</span>
+</button>
+</div>
+</header>
+<!-- Hero Header -->
+<section class="relative w-full h-[397px] pokemon-fire-gradient overflow-hidden flex flex-col items-center justify-end">
+<!-- Background Pattern -->
+<div class="absolute top-0 right-0 opacity-10 translate-x-1/4 -translate-y-1/4 scale-150">
+<span class="material-symbols-outlined text-[300px] text-white">local_fire_department</span>
+</div>
+<!-- Pokemon Image -->
+<div class="relative z-10 -mb-16">
+<img alt="Charizard" class="w-64 h-64 fire-glow object-contain transform hover:scale-105 transition-transform duration-500" data-alt="A cinematic, high-quality 3D render of the Pokemon Charizard in a dynamic flying pose. It is a large draconic orange creature with blue-green wings and a flaming tail. The lighting is dramatic and warm, emphasizing the powerful fire-type nature of the character, set against a vibrant sunrise sky background with soft orange and peach hues in a professional gaming encyclopedia style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJSqSFYxK2Hx-U5oXMqcY0UNB1x-vQBorY6W4QWxRamy-j2oTljBY15-Ok9ESB54974AE2lpfypxSWnJr0VAJEO13Yl3VUnJa3SybZTq2hrgZryebGehOVFKPXTJq6F1PHTeomD2wmKuiXgkaUh7UBc30J62Fqil621jVKVS_yZHuDQuOTNrTZd_X3ojLhYAOcMrZp2s7tGhk5DB3TfgntE8Wtv9FbgPdV-VaPAyzJopdQRe8Fg4LGfebpfnaFXduaVQEcqEquvQKY"/>
+</div>
+</section>
+<!-- Main Content -->
+<main class="px-container-padding pt-20">
+<!-- Identity -->
+<div class="text-center mb-xl">
+<span class="font-label-lg text-label-lg text-on-surface-variant/70 tracking-widest uppercase">#006</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mt-1">Charizard</h1>
+<div class="flex justify-center gap-2 mt-md">
+<div class="bg-[#F08030] text-white px-4 py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-sm">local_fire_department</span>
+<span class="font-label-lg text-label-lg">Fire</span>
+</div>
+<div class="bg-[#A890F0] text-white px-4 py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-sm">air</span>
+<span class="font-label-lg text-label-lg">Flying</span>
+</div>
+</div>
+</div>
+<!-- Info Cards Bento -->
+<div class="grid grid-cols-2 gap-gutter mb-xl">
+<div class="bg-surface-container-low p-md rounded-xl flex flex-col items-center justify-center border border-surface-variant/30">
+<div class="flex items-center gap-2 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[18px]">straighten</span>
+<span class="font-label-md text-label-md">Height</span>
+</div>
+<span class="font-title-lg text-title-lg">1.7m</span>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl flex flex-col items-center justify-center border border-surface-variant/30">
+<div class="flex items-center gap-2 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[18px]">weight</span>
+<span class="font-label-md text-label-md">Weight</span>
+</div>
+<span class="font-title-lg text-title-lg">90.5kg</span>
+</div>
+<div class="col-span-2 bg-surface-container-low p-md rounded-xl border border-surface-variant/30">
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="font-label-md text-label-md">Abilities</span>
+</div>
+<div class="flex gap-2">
+<span class="bg-surface-variant/50 px-3 py-1 rounded-lg font-label-lg text-label-lg text-on-surface">Blaze</span>
+<span class="bg-surface-variant/50 px-3 py-1 rounded-lg font-label-lg text-label-lg text-on-surface">Solar Power <span class="text-[10px] opacity-60">(Hidden)</span></span>
+</div>
+</div>
+</div>
+<!-- Stats Section -->
+<section class="mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Base Stats</h3>
+<div class="space-y-4">
+<!-- HP -->
+<div class="flex items-center gap-4">
+<span class="w-16 font-label-lg text-label-lg text-on-surface-variant">HP</span>
+<span class="w-8 font-label-lg text-label-lg text-right">78</span>
+<div class="flex-1 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="stat-bar-fill h-full bg-[#FF5F6D] w-0" data-width="31%"></div>
+</div>
+</div>
+<!-- ATK -->
+<div class="flex items-center gap-4">
+<span class="w-16 font-label-lg text-label-lg text-on-surface-variant">ATK</span>
+<span class="w-8 font-label-lg text-label-lg text-right">84</span>
+<div class="flex-1 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="stat-bar-fill h-full bg-[#FF5F6D] w-0" data-width="34%"></div>
+</div>
+</div>
+<!-- DEF -->
+<div class="flex items-center gap-4">
+<span class="w-16 font-label-lg text-label-lg text-on-surface-variant">DEF</span>
+<span class="w-8 font-label-lg text-label-lg text-right">78</span>
+<div class="flex-1 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="stat-bar-fill h-full bg-[#FF5F6D] w-0" data-width="31%"></div>
+</div>
+</div>
+<!-- SP. ATK -->
+<div class="flex items-center gap-4">
+<span class="w-16 font-label-lg text-label-lg text-on-surface-variant">SP. ATK</span>
+<span class="w-8 font-label-lg text-label-lg text-right">109</span>
+<div class="flex-1 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="stat-bar-fill h-full bg-[#FF5F6D] w-0" data-width="44%"></div>
+</div>
+</div>
+<!-- SP. DEF -->
+<div class="flex items-center gap-4">
+<span class="w-16 font-label-lg text-label-lg text-on-surface-variant">SP. DEF</span>
+<span class="w-8 font-label-lg text-label-lg text-right">85</span>
+<div class="flex-1 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="stat-bar-fill h-full bg-[#FF5F6D] w-0" data-width="34%"></div>
+</div>
+</div>
+<!-- SPEED -->
+<div class="flex items-center gap-4">
+<span class="w-16 font-label-lg text-label-lg text-on-surface-variant">SPD</span>
+<span class="w-8 font-label-lg text-label-lg text-right">100</span>
+<div class="flex-1 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="stat-bar-fill h-full bg-[#FF5F6D] w-0" data-width="40%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Evolution Chain -->
+<section class="mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Evolution Chain</h3>
+<div class="flex items-center justify-between bg-surface-container-low p-lg rounded-2xl border border-surface-variant/30">
+<div class="flex flex-col items-center gap-2">
+<div class="w-16 h-16 bg-surface rounded-full flex items-center justify-center p-2 shadow-sm border border-surface-variant/20">
+<img alt="Charmander" class="w-full h-full object-contain" data-alt="Official artwork of Charmander, a small orange dinosaur-like Pokemon with a flame on its tail, presented on a clean studio white background with professional lighting. High-definition collectible card style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSZQYg0UDKrkega-5_D5A7QOwDX7HKp5XEtMKoSucCm0VIPd99YdnZnQ_0uQ4HvsVHzDiQrLLShy_L7wCquc4k54EsgRBHErCo0Zxo2iCF2oIBKAgFgFBxg317-5BSkfl6JIpQsFJpEYiTtaVjIpK8wKziVVhKDXJCbzxdfjJGGRAX_c_2S0xW9v-3J3867WUaVf26Oc-4u54H_Iaouo4ombcnEelZhsmEglSs0ge_jpSvf8aOkGOj8o74I0kBcgDkB39yh3KqUHrQ"/>
+</div>
+<span class="font-label-lg text-label-lg">Charmander</span>
+</div>
+<span class="material-symbols-outlined text-surface-variant">trending_flat</span>
+<div class="flex flex-col items-center gap-2">
+<div class="w-16 h-16 bg-surface rounded-full flex items-center justify-center p-2 shadow-sm border border-surface-variant/20">
+<img alt="Charmeleon" class="w-full h-full object-contain" data-alt="Official artwork of Charmeleon, the evolved form of Charmander, looking more fierce and muscular with a darker red color, on a clean studio white background. Vibrant color palette for a modern Pokedex interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzHZwkI-mSJGLo8fTh01zmEHZgEDeLJwo_wRYYcXBV8Rl_dpxUz_7g62_mI9ZQh4AaiGSuBcBfxLs5yzIGNnV2d4KJfgIXenk57cQ-t8rDRpO_g-58Jkrio-Fu2UmmCGEL1lI40690x3H6jiZSbc9aJsPsDWmH1nLxYgyaMRjpgfMYIq27TQSCuHI1prLOGbN1qbY8CkW-yAV6QiDksvUxBoupm1-eQlT_jQfwGsgMXe-4z8MtLCJFcqnYyHw38ub0RjZmtblHBd4K"/>
+</div>
+<span class="font-label-lg text-label-lg">Charmeleon</span>
+</div>
+<span class="material-symbols-outlined text-surface-variant">trending_flat</span>
+<div class="flex flex-col items-center gap-2">
+<div class="w-20 h-20 bg-primary-container/20 rounded-full flex items-center justify-center p-2 shadow-sm border-2 border-primary-container">
+<img alt="Charizard" class="w-full h-full object-contain" data-alt="Official artwork of Charizard, the final evolution, showcased in a circular frame with a premium highlight, set against a studio white background. Clean, high-end professional digital art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC46AOdfVdVyH19jJu2OT4_QC66_MUuqtOlAYPfB2MfTjzUvfzkouTnE0W2oR3psvHilif99uhr77wI2atHG2NnHYV3Fwn_RajmGNCzltmy8I-0p0LCMe_CJxTa9Fk9VjfbMKRhiGCw7U0lUNMfj3jROYIEZOIy7D2cqR7yaIDNCNSbB9x0nWHUO4Wh_19Two3sILvmePpYnE1yHMdsYxuRP6SV0GCAx-OBlqteWpKBdGM3L7yQWsPAc1RZB7pvrKH9Uael_tYixNi-"/>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold">Charizard</span>
+</div>
+</div>
+</section>
+<!-- Compare Action FAB -->
+<div class="flex justify-center mt-xl">
+<button class="bg-primary text-on-primary px-lg py-md rounded-full shadow-lg flex items-center gap-2 font-title-lg text-title-lg hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">compare_arrows</span>
+                Compare Stats
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface dark:bg-inverse-surface shadow-[0_-4px_16px_rgba(0,0,0,0.05)] rounded-t-[24px] z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:opacity-80 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-lg text-label-lg">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container rounded-full px-5 py-1 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-lg text-label-lg">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:opacity-80 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-lg text-label-lg">Favorites</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:opacity-80 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-lg text-label-lg">Profile</span>
+</div>
+</nav>
+<script>
+        // Animate stat bars on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.stat-bar-fill');
+            setTimeout(() => {
+                bars.forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                });
+            }, 300);
+        });
+
+        // Top AppBar background logic
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('top-nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('glass-panel', 'shadow-sm');
+                nav.classList.remove('pt-4');
+                nav.classList.add('py-2');
+                nav.querySelector('button').classList.replace('text-white', 'text-on-surface');
+                nav.querySelector('button').classList.replace('bg-white/20', 'bg-surface-variant/50');
+                document.getElementById('favorite-btn').classList.replace('text-white', 'text-on-surface');
+                document.getElementById('favorite-btn').classList.replace('bg-white/20', 'bg-surface-variant/50');
+            } else {
+                nav.classList.remove('glass-panel', 'shadow-sm', 'py-2');
+                nav.classList.add('pt-4');
+                nav.querySelector('button').classList.replace('text-on-surface', 'text-white');
+                nav.querySelector('button').classList.replace('bg-surface-variant/50', 'bg-white/20');
+                document.getElementById('favorite-btn').classList.replace('text-on-surface', 'text-white');
+                document.getElementById('favorite-btn').classList.replace('bg-surface-variant/50', 'bg-white/20');
+            }
+        });
+
+        // Favorite Toggle
+        const favBtn = document.getElementById('favorite-btn');
+        const heartIcon = document.getElementById('heart-icon');
+        let isFavorite = false;
+
+        favBtn.addEventListener('click', () => {
+            isFavorite = !isFavorite;
+            if (isFavorite) {
+                heartIcon.style.fontVariationSettings = "'FILL' 1";
+                heartIcon.classList.add('text-error');
+            } else {
+                heartIcon.style.fontVariationSettings = "'FILL' 0";
+                heartIcon.classList.remove('text-error');
+            }
+        });
+    </script>
+</body></html>

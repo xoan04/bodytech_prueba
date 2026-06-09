@@ -1,3 +1,5 @@
+import 'package:bodytech/core/theme/app_colors.dart';
+import 'package:bodytech/core/theme/app_text_styles.dart';
 import 'package:bodytech/core/utils/view_state.dart';
 import 'package:bodytech/presentation/widgets/pokeball_loader.dart';
 import 'package:flutter/material.dart';
@@ -36,24 +38,28 @@ class StateView extends StatelessWidget {
                 ),
               );
         case ViewState.empty:
-          return _MessageView(
+          return _StateMessageView(
             icon: Icons.inbox_outlined,
+            iconColor: AppColors.primary.withValues(alpha: 0.4),
+            title: 'Sin resultados',
             message: emptyMessage,
             onRetry: onRetry,
           );
         case ViewState.error:
-          return _MessageView(
-            icon: Icons.error_outline,
-            message: 'Ocurrió un error',
+          return _StateMessageView(
+            icon: Icons.cloud_off_outlined,
+            iconColor: AppColors.error.withValues(alpha: 0.7),
+            title: 'Algo salió mal',
+            message: 'No pudimos cargar los datos. Revisa tu conexión e inténtalo de nuevo.',
             onRetry: onRetry,
           );
         case ViewState.offline:
           return Column(
             children: [
               MaterialBanner(
-                content: Text(offlineMessage),
-                leading: const Icon(Icons.wifi_off),
-                backgroundColor: Colors.orange.shade50,
+                content: Text(offlineMessage, style: AppTextStyles.bodyMd),
+                leading: Icon(Icons.wifi_off, color: AppColors.tertiary),
+                backgroundColor: AppColors.surfaceContainerHigh,
                 actions: [
                   TextButton(onPressed: onRetry, child: const Text('Reintentar')),
                 ],
@@ -75,14 +81,18 @@ class StateView extends StatelessWidget {
   }
 }
 
-class _MessageView extends StatelessWidget {
-  const _MessageView({
+class _StateMessageView extends StatelessWidget {
+  const _StateMessageView({
     required this.icon,
+    required this.iconColor,
+    required this.title,
     required this.message,
     required this.onRetry,
   });
 
   final IconData icon;
+  final Color iconColor;
+  final String title;
   final String message;
   final VoidCallback onRetry;
 
@@ -90,16 +100,29 @@ class _MessageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 64, color: Colors.grey),
-            const SizedBox(height: 16),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
+            Container(
+              width: 96,
+              height: 96,
+              decoration: BoxDecoration(
+                color: AppColors.surfaceContainerLow,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 48, color: iconColor),
+            ),
+            const SizedBox(height: 24),
+            Text(title, style: AppTextStyles.headlineMd, textAlign: TextAlign.center),
+            const SizedBox(height: 8),
+            Text(message, style: AppTextStyles.bodyMd, textAlign: TextAlign.center),
+            const SizedBox(height: 24),
             ElevatedButton(
               onPressed: onRetry,
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(160, 48),
+              ),
               child: const Text('Reintentar'),
             ),
           ],

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pocket Scholar - Login</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "on-secondary-container": "#00714d",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary": "#904900",
+                        "on-primary-container": "#fffbff",
+                        "inverse-primary": "#c0c1ff",
+                        "tertiary-container": "#b55d00",
+                        "surface-container": "#e5eeff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "primary-fixed": "#e1e0ff",
+                        "on-surface-variant": "#464554",
+                        "primary": "#4648d4",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "primary-container": "#6063ee",
+                        "on-background": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "outline-variant": "#c7c4d7",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-fixed": "#07006c",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "secondary": "#006c49",
+                        "on-secondary-fixed": "#002113",
+                        "background": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "secondary-container": "#6cf8bb",
+                        "surface-tint": "#494bd6",
+                        "outline": "#767586",
+                        "on-tertiary-fixed": "#301400",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "container-padding": "20px",
+                        "unit": "4px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "title-lg": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["11px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.5px", "fontWeight": "700" }],
+                        "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-1px", "fontWeight": "800" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-elevation-1 {
+            box-shadow: 0 4px 12px rgba(70, 72, 212, 0.05);
+        }
+        .soft-elevation-2 {
+            box-shadow: 0 8px 24px rgba(70, 72, 212, 0.1);
+        }
+        .bg-mesh {
+            background-color: #f8f9ff;
+            background-image: radial-gradient(at 0% 0%, rgba(96, 99, 238, 0.08) 0px, transparent 50%), 
+                              radial-gradient(at 100% 0%, rgba(78, 222, 163, 0.05) 0px, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-mesh min-h-screen flex flex-col font-body-md text-on-surface">
+<main class="flex-grow flex flex-col items-center justify-center px-container-padding py-xl max-w-md mx-auto w-full">
+<!-- Hero Section -->
+<header class="w-full text-center mb-xl animate-fade-in">
+<div class="inline-flex items-center justify-center p-4 rounded-3xl bg-surface-container-high mb-lg soft-elevation-1 relative">
+<!-- Decorative element to mimic Pokemon overlapping card boundary -->
+<div class="absolute -top-4 -right-4 w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center shadow-md animate-bounce duration-[3000ms]">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<img alt="Pocket Scholar Mascot" class="w-24 h-24 drop-shadow-xl" data-alt="A charming and friendly robotic mascot designed with a sleek futuristic aesthetic, featuring large expressive digital eyes and soft rounded edges. The mascot is rendered in a clean minimalist 3D style using a primary color palette of deep violet and vibrant emerald green. It stands against a soft gradient background in a bright, modern laboratory setting, embodying the spirit of a professional yet playful scientific companion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxi4X12wnKM2AjwHapRsSUazXLK3cvWQ_295d5E7zbARnjFtnJ7aWgGAcfB1yalqNEzMj9ju4Mso_JN4_Oyk-bV3C6Pec4LJRDvQH1dXE3iMq9AEs-dnbKbRYoNrHNtlZSSN9NoHqOVSulrfaSOIzCPyKBhWcSPLJFahpg5J1dEk8833_Yp-wnZ9weBP_yEy-uVl2-QeEeZmxASnbJif5Bz2MTFTsZ0sd1vySy-pGuRWySC6KkFQzT9B67V9Eyx5c7ODSH141bBrrZ"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background tracking-tight mb-xs">
+                Pocket Scholar
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px] mx-auto">
+                Discover the wonders of the Pokémon world.
+            </p>
+</header>
+<!-- Login Form Card -->
+<section class="w-full space-y-lg">
+<div class="text-left space-y-sm">
+<h2 class="font-headline-md text-headline-md text-on-background">Sign In</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Welcome back, Trainer! Ready for more research?</p>
+</div>
+<form class="space-y-md" id="loginForm" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="space-y-xs">
+<label class="font-label-lg text-label-lg text-on-surface-variant ml-unit" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border-none rounded-2xl font-body-md text-body-md text-on-surface placeholder:text-outline/50 soft-elevation-1 focus:ring-2 focus:ring-primary/20 transition-all outline-none" id="email" name="email" placeholder="oak@pallet-town.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<div class="flex justify-between items-center px-unit">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="password">Password</label>
+<a class="font-label-lg text-label-lg text-primary hover:underline transition-all" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full pl-12 pr-12 py-4 bg-surface-container-lowest border-none rounded-2xl font-body-md text-body-md text-on-surface placeholder:text-outline/50 soft-elevation-1 focus:ring-2 focus:ring-primary/20 transition-all outline-none" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- Login Button -->
+<button class="w-full bg-primary text-on-primary font-title-lg text-title-lg py-4 rounded-2xl soft-elevation-2 hover:bg-primary-container active:scale-[0.98] transition-all duration-200 mt-sm" type="submit">
+                    Login
+                </button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-md py-sm">
+<div class="h-[1px] flex-grow bg-outline-variant"></div>
+<span class="font-label-md text-label-md text-outline">OR CONTINUE WITH</span>
+<div class="h-[1px] flex-grow bg-outline-variant"></div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-gutter">
+<button class="flex items-center justify-center gap-sm py-3 px-4 bg-surface-container-lowest border border-outline-variant rounded-2xl font-label-lg text-label-lg text-on-surface hover:bg-surface-variant/30 transition-all">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M12.48 10.92v3.28h7.84c-.24 1.84-.9 3.34-2.76 4.6-1.56 1.06-3.4 1.7-5.08 1.7-4.22 0-7.8-3.08-7.8-7.5s3.58-7.5 7.8-7.5c2.14 0 3.94.74 5.34 2.1l2.42-2.42C18.16 3.1 15.54 2 12.48 2 6.84 2 2.1 6.64 2.1 12s4.74 10 10.38 10c2.94 0 5.42-.98 7.34-2.82 1.94-1.84 2.66-4.48 2.66-6.72 0-.48-.04-.96-.12-1.44H12.48z" fill="#EA4335"></path>
+</svg>
+                    Google
+                </button>
+<button class="flex items-center justify-center gap-sm py-3 px-4 bg-surface-container-lowest border border-outline-variant rounded-2xl font-label-lg text-label-lg text-on-surface hover:bg-surface-variant/30 transition-all">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M17.05 20.28c-.96.95-2.04 2.05-3.32 2.05-1.27 0-1.68-.79-3.21-.79-1.52 0-2.01.78-3.21.78-1.21 0-2.31-1.07-3.31-2.06-2.12-2.12-3.75-5.99-3.75-8.81 0-4.32 2.81-6.59 5.51-6.59 1.34 0 2.45.82 3.27.82.81 0 2.03-.83 3.51-.83 1.25 0 2.7.53 3.65 1.63-2.36 1.41-1.95 4.54.43 5.48-.87 2.09-2.02 4.41-3.57 5.95v.01zM13.4 1.58c0 1.68-1.4 3.03-3.1 3.03-.02-.19-.04-.37-.04-.56 0-1.59 1.43-3.05 3.04-3.05.06.18.1.38.1.58z"></path>
+</svg>
+                    Apple
+                </button>
+</div>
+</section>
+<!-- Footer Footer -->
+<footer class="mt-xxl text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Don't have an account? 
+                <a class="text-primary font-label-lg hover:underline transition-all ml-unit" href="#">Register</a>
+</p>
+</footer>
+</main>
+<!-- Interactive Background Decoration (Subtle animated blobs) -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-3xl transition-transform duration-[5000ms] ease-in-out" id="blob1"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[300px] h-[300px] bg-secondary-container/10 rounded-full blur-3xl transition-transform duration-[7000ms] ease-in-out" id="blob2"></div>
+</div>
+<script>
+        // Micro-interaction for the background blobs
+        const blob1 = document.getElementById('blob1');
+        const blob2 = document.getElementById('blob2');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+            
+            blob1.style.transform = `translate(${x * 30}px, ${y * 30}px)`;
+            blob2.style.transform = `translate(${-x * 50}px, ${-y * 50}px)`;
+        });
+
+        // Simple button active state visual feedback
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

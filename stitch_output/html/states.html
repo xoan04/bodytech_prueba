@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#213145",
+                    "error-container": "#ffdad6",
+                    "on-background": "#0b1c30",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-container": "#6cf8bb",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-container": "#b55d00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-fixed": "#6ffbbe",
+                    "outline": "#767586",
+                    "on-surface-variant": "#464554",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "surface-tint": "#494bd6",
+                    "on-surface": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "tertiary": "#904900",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed": "#07006c",
+                    "surface-container": "#e5eeff",
+                    "primary-container": "#6063ee",
+                    "surface-container-high": "#dce9ff",
+                    "surface": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#301400",
+                    "secondary": "#006c49",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "on-secondary-container": "#00714d",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed": "#ffdcc5",
+                    "inverse-primary": "#c0c1ff",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c7c4d7",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "primary": "#4648d4",
+                    "on-secondary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "on-primary-container": "#fffbff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary-fixed": "#e1e0ff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "unit": "4px",
+                    "container-padding": "20px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.5px", "fontWeight": "700"}],
+                    "label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-1px", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .shimmer {
+            background: linear-gradient(90deg, #e5eeff 0%, #d3e4fe 50%, #e5eeff 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .pokeball-spin {
+            animation: spin 1s infinite linear;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .bounce-subtle {
+            animation: bounce-subtle 2s infinite ease-in-out;
+        }
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top AppBar (from JSON) -->
+<header class="w-full pt-4 pb-2 bg-background dark:bg-background sticky top-0 z-50">
+<div class="flex items-center justify-between px-container-padding w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Trainer" class="w-full h-full object-cover" data-alt="A professional 3D profile avatar of a young Pokémon trainer wearing a modern red cap and technical gear. The style is soft-shaded and friendly, set against a clean studio background with soft primary-color lighting consistent with a premium mobile app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7St9I1c8Fc3aPXjIg6Fp5OJQRbDCk28ug6Yhg1UCKHiczjwYMwfS_67tjYIZLKEB6QduMc1gyvVpOauOFXae_Jx41CviTs3Ssev6k03cgjlvej_wKyiNyriXm0F1-uPaoL2oKzrXUcqP1AhYeTZsx6lBVs1HvGoR_4JX7xi3EGjw6aTqfLV2cOrj7ZHxyVzlFxH4PgmOWN0GcJOWJ93Cj-UDz_fP09tr7NSnk8gmPnqvRCwZgCdQwuAGQBSpLs5QhE8t91V6ribI0"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background dark:text-inverse-on-surface">Pokédex</h1>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:bg-surface-variant/50 p-2 rounded-full transition-all duration-200">
+                notifications
+            </button>
+</div>
+</header>
+<main class="max-w-md mx-auto min-h-[calc(100vh-140px)] px-container-padding pb-xl">
+<!-- Tab Control (Demo Logic) -->
+<div class="flex gap-2 mb-lg overflow-x-auto pb-2 no-scrollbar mt-4">
+<button class="px-md py-sm rounded-full font-label-lg text-label-lg bg-primary text-on-primary whitespace-nowrap transition-all" id="tab-loading" onclick="showState('loading')">Loading</button>
+<button class="px-md py-sm rounded-full font-label-lg text-label-lg bg-surface-variant text-on-surface-variant whitespace-nowrap transition-all" id="tab-error" onclick="showState('error')">Error State</button>
+<button class="px-md py-sm rounded-full font-label-lg text-label-lg bg-surface-variant text-on-surface-variant whitespace-nowrap transition-all" id="tab-empty" onclick="showState('empty')">Empty State</button>
+</div>
+<!-- 1. LOADING STATE -->
+<section class="state-view" id="state-loading">
+<!-- Central Spinner -->
+<div class="flex flex-col items-center justify-center py-xl mb-xl">
+<div class="relative w-24 h-24 mb-md">
+<div class="pokeball-spin absolute inset-0 border-[6px] border-on-surface-variant/20 rounded-full"></div>
+<div class="pokeball-spin absolute inset-0 border-[6px] border-t-primary border-r-transparent border-b-transparent border-l-transparent rounded-full"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-display-lg text-primary" style="font-variation-settings: 'FILL' 1;">charging_station</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-background text-center">Syncing Data...</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-xs">Fetching the latest Pokémon findings from the Kanto region.</p>
+</div>
+<!-- Skeleton Grid -->
+<div class="grid grid-cols-2 gap-gutter">
+<div class="bg-white rounded-xl p-md shadow-sm h-48 flex flex-col justify-between">
+<div class="w-full h-24 shimmer rounded-lg mb-sm"></div>
+<div>
+<div class="w-3/4 h-4 shimmer rounded mb-xs"></div>
+<div class="w-1/2 h-3 shimmer rounded"></div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-md shadow-sm h-48 flex flex-col justify-between">
+<div class="w-full h-24 shimmer rounded-lg mb-sm"></div>
+<div>
+<div class="w-3/4 h-4 shimmer rounded mb-xs"></div>
+<div class="w-1/2 h-3 shimmer rounded"></div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-md shadow-sm h-48 flex flex-col justify-between">
+<div class="w-full h-24 shimmer rounded-lg mb-sm"></div>
+<div>
+<div class="w-3/4 h-4 shimmer rounded mb-xs"></div>
+<div class="w-1/2 h-3 shimmer rounded"></div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-md shadow-sm h-48 flex flex-col justify-between">
+<div class="w-full h-24 shimmer rounded-lg mb-sm"></div>
+<div>
+<div class="w-3/4 h-4 shimmer rounded mb-xs"></div>
+<div class="w-1/2 h-3 shimmer rounded"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. ERROR STATE -->
+<section class="hidden state-view flex flex-col items-center justify-center py-xxl text-center" id="state-error">
+<div class="w-64 h-64 mb-lg relative">
+<div class="absolute inset-0 bg-error-container/30 rounded-full blur-3xl"></div>
+<img alt="Error" class="w-full h-full object-contain bounce-subtle" data-alt="A stylized, sad-looking 3D cartoon creature with electric-yellow fur, expressing disappointment with slumped ears and big watery eyes. The creature is sitting on a clean, modern white surface with soft red ambient glow in the background. The visual style is premium digital art with soft lighting and a high-key aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7UQOkfQfea5tn6VbUoc4VJqxNhv2CAbCN7nsz83n3ppZ2QNOL6KrNPBPVYWA_kz7a0r1OHym6ZaMbeLrN1huTkZKDYVaymu6ySL9iVy0-gn66oTQD3CrDPYzPEBeHFZ-HfAaq6PIwYvbGiZTCn9Fj4Sq9Xt1JdaaDd0pj-oQp_Xn_omHNldA4ZkKR_UejiYSTCWi8qq2zBOQWwudrTMO46Xnm4qBRJcXhaGSCw8dNbBkN6iW7ECd1ZpOVzxtEZVJqW-LxgZrOr2JW"/>
+<div class="absolute bottom-4 right-4 bg-error text-on-error p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined">wifi_off</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-background">Something went wrong</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm px-lg">
+                The Pokédex server is currently unreachable. Please check your internet connection or try again later.
+            </p>
+<div class="mt-xl w-full">
+<button class="w-full bg-primary text-on-primary py-md rounded-xl font-title-lg text-title-lg active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">refresh</span>
+                    Try Again
+                </button>
+<button class="w-full mt-sm text-primary font-label-lg text-label-lg py-md hover:bg-primary/5 rounded-xl transition-all">
+                    Go Back Home
+                </button>
+</div>
+</section>
+<!-- 3. EMPTY STATE -->
+<section class="hidden state-view flex flex-col items-center justify-center py-xxl text-center" id="state-empty">
+<div class="w-64 h-64 mb-lg flex items-center justify-center bg-surface-container rounded-full relative">
+<span class="material-symbols-outlined text-[120px] text-primary/20">search</span>
+<span class="material-symbols-outlined absolute text-[60px] text-primary bounce-subtle" style="font-variation-settings: 'FILL' 1;">help</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-background">No Pokémon Found</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm px-lg">
+                We couldn't find any entries matching your search criteria. Try using different keywords or filters.
+            </p>
+<div class="mt-xl flex flex-wrap justify-center gap-2">
+<button class="bg-surface-variant text-on-surface-variant px-lg py-sm rounded-full font-label-lg text-label-lg hover:opacity-80 transition-all">
+                    Reset Filters
+                </button>
+<button class="bg-surface-variant text-on-surface-variant px-lg py-sm rounded-full font-label-lg text-label-lg hover:opacity-80 transition-all">
+                    Clear Search
+                </button>
+</div>
+<div class="mt-xxl pt-lg border-t border-surface-variant w-full">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-widest mb-md">Popular Searches</h3>
+<div class="flex flex-wrap justify-center gap-2">
+<span class="px-md py-xs bg-white border border-outline-variant rounded-lg text-primary text-label-lg cursor-pointer hover:border-primary">Pikachu</span>
+<span class="px-md py-xs bg-white border border-outline-variant rounded-lg text-primary text-label-lg cursor-pointer hover:border-primary">Charizard</span>
+<span class="px-md py-xs bg-white border border-outline-variant rounded-lg text-primary text-label-lg cursor-pointer hover:border-primary">Mewtwo</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface dark:bg-inverse-surface shadow-[0_-4px_16px_rgba(0,0,0,0.05)] rounded-t-[24px] z-50">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:opacity-80 transition-transform active:scale-90">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-lg text-label-lg mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container rounded-full px-5 py-1 hover:opacity-80 transition-transform active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-lg text-label-lg mt-1">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:opacity-80 transition-transform active:scale-90">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-lg text-label-lg mt-1">Favorites</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:opacity-80 transition-transform active:scale-90">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-lg text-label-lg mt-1">Profile</span>
+</button>
+</nav>
+<script>
+        function showState(state) {
+            // Hide all views
+            document.querySelectorAll('.state-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            
+            // Show selected view
+            document.getElementById('state-' + state).classList.remove('hidden');
+            
+            // Update tabs
+            const tabs = ['loading', 'error', 'empty'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab-' + t);
+                if (t === state) {
+                    btn.classList.remove('bg-surface-variant', 'text-on-surface-variant');
+                    btn.classList.add('bg-primary', 'text-on-primary');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-on-primary');
+                    btn.classList.add('bg-surface-variant', 'text-on-surface-variant');
+                }
+            });
+        }
+    </script>
+</body></html>

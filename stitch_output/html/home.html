@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Pokédex - Explore</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#213145",
+                        "error-container": "#ffdad6",
+                        "on-background": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-container": "#6cf8bb",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-container": "#b55d00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary-fixed": "#6ffbbe",
+                        "outline": "#767586",
+                        "on-surface-variant": "#464554",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-tint": "#494bd6",
+                        "on-surface": "#0b1c30",
+                        "error": "#ba1a1a",
+                        "tertiary": "#904900",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#07006c",
+                        "surface-container": "#e5eeff",
+                        "primary-container": "#6063ee",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary": "#006c49",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "on-secondary-container": "#00714d",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "inverse-primary": "#c0c1ff",
+                        "surface-variant": "#d3e4fe",
+                        "outline-variant": "#c7c4d7",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary": "#4648d4",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "on-primary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "secondary-fixed-dim": "#4edea3",
+                        "primary-fixed": "#e1e0ff",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "unit": "4px",
+                        "container-padding": "20px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xxl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "title-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.5px", "fontWeight": "700"}],
+                        "label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-1px", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .pokemon-card-grass { background-color: #DEF3E7; }
+        .pokemon-card-fire { background-color: #FDE9E4; }
+        .pokemon-card-water { background-color: #E0F1FF; }
+        .pokemon-card-electric { background-color: #FFF9E1; }
+        
+        .type-chip-grass { background-color: #48D0B0; }
+        .type-chip-fire { background-color: #FB6C6C; }
+        .type-chip-water { background-color: #76BDFE; }
+        .type-chip-electric { background-color: #FFCE4B; }
+
+        .custom-shadow-l1 { box-shadow: 0 4px 20px -4px rgba(70, 72, 212, 0.05); }
+        .custom-shadow-l2 { box-shadow: 0 8px 30px -6px rgba(70, 72, 212, 0.1); }
+        .custom-shadow-l3 { box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.08); }
+
+        body {
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+
+        .glass-header {
+            background: rgba(248, 249, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .pokemon-sprite-float {
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+            transition: transform 0.3s ease;
+        }
+        .pokemon-card:active .pokemon-sprite-float {
+            transform: scale(1.1) translateY(-8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top AppBar -->
+<header class="sticky top-0 z-40 glass-header flex items-center justify-between px-container-padding w-full pt-4 pb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border-2 border-primary/20">
+<img alt="Trainer profile picture" class="w-full h-full object-cover" data-alt="A high-quality 3D avatar profile picture of a young Pokemon trainer wearing a classic red and white cap. The style is clean and modern, following the Material 3 design principles with soft lighting and a bright, vibrant atmosphere. The background is a soft blue gradient matching the app primary colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD6KRsorptJSF1LBCuWQRJso-Z1fVYIlyPe_Bi1YOH_6bOlF30LqaN_A-gnAiyAwvAivonMu2juT9I-JhKOk0GTDerkEWKY67v4CbMmBqBnhGZWco0aSf7MdhZ2r-Ivl4W1IFdM6lLjantLHudwlCXY2u7rd-XLTp26VMgG39CgJSQoyT_Fo_nJXufUdA7fwueFunXQWBT8MqMd816DNNzhWzRdupEdcVozfNhznKdDTIbGig0F1MJU_ydOvKKWp4ryOO3oAGiJpCr"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background dark:text-inverse-on-surface">Pokédex</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="px-container-padding mt-4">
+<!-- Hero Section -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-on-background mb-1">Explore the world of Pokémon</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Search for Pokémon by name or using its National Pokédex number.</p>
+</section>
+<!-- Search Bar -->
+<section class="mb-xl sticky top-[72px] z-30">
+<div class="relative flex items-center gap-3">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-12 pr-4 font-body-md text-body-md focus:ring-2 focus:ring-primary/20 custom-shadow-l2 transition-all" placeholder="What Pokémon are you looking for?" type="text"/>
+</div>
+<button class="bg-primary text-on-primary w-[56px] h-[56px] flex items-center justify-center rounded-xl custom-shadow-l2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</section>
+<!-- Pokémon Grid -->
+<section class="grid grid-cols-2 gap-gutter">
+<!-- Bulbasaur -->
+<div class="pokemon-card pokemon-card-grass rounded-[24px] p-4 relative overflow-visible custom-shadow-l1 transition-all hover:scale-[1.02] active:scale-95">
+<div class="flex flex-col h-full justify-between">
+<div>
+<span class="font-label-lg text-label-lg text-on-surface-variant/70">#001</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Bulbasaur</h3>
+<div class="flex gap-1">
+<span class="type-chip-grass text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">eco</span> Grass
+                            </span>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<img alt="Bulbasaur" class="pokemon-sprite-float w-24 h-24 -mr-2 -mb-2" data-alt="A professional 3D official artwork of Bulbasaur, the grass-type starter Pokémon. The image shows the Pokémon in a dynamic, friendly pose against a transparent background but presented here on a soft mint green card. The lighting is soft and studio-quality, highlighting the textures of the bulb and the vibrant green skin, matching a premium digital encyclopedia aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1iJfwB2teRn6XAq3P8Oq0W2eAtxf8JzCW0-QSdjXwtIK4WQKfped9p4IK9ZJCkxf2UiNJIgkDM8r9CqEMUn2QZnVFcRIWCXFgKem6x2bAKd6eLmG1ss-WQNotBkKxg8gcbvovHXEDaVuPna1nqSyUIONGxwTkdUrO9bvJOpHEUzpGWhRPaENR1DkZD0PqZRk3OdW9rBNNfBitttpAzgNEh357N1IB9C6UtxLGSOTdJf01shIIa8eJS1Vz8h6b4wyBOJrjHumvTijT"/>
+</div>
+</div>
+<div class="absolute top-2 right-2 opacity-10">
+<span class="material-symbols-outlined text-6xl">eco</span>
+</div>
+</div>
+<!-- Charmander -->
+<div class="pokemon-card pokemon-card-fire rounded-[24px] p-4 relative overflow-visible custom-shadow-l1 transition-all hover:scale-[1.02] active:scale-95">
+<div class="flex flex-col h-full justify-between">
+<div>
+<span class="font-label-lg text-label-lg text-on-surface-variant/70">#004</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Charmander</h3>
+<div class="flex gap-1">
+<span class="type-chip-fire text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span> Fire
+                            </span>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<img alt="Charmander" class="pokemon-sprite-float w-24 h-24 -mr-2 -mb-2" data-alt="A vibrant 3D rendering of Charmander, the fire-type Pokémon, with its tail flame burning brightly. The style is polished and high-end, suitable for a modern mobile application. The creature has a warm orange glow reflected on its skin, positioned on a soft peach-colored card surface. The lighting creates depth and a friendly, energetic mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARUSWc1hN_GU52ClwyNTSYsoOfkJJxUVxOSIHnydb2wbK1TV1gmpKKMQ2Kj7P4m7QnK53R3K78ewaeKpF3seAyb0jHnRCFClhq7ja67TFL9P-FBaJxWvCoXCtXl6mtDp0VPHHv5RP4t5cDymbJ5onahG2UuCC4UfSicMIWElZXT5H5e1wRN6eOY_knO8gVnOnex9F_dxGgpd3dI6VdpBMBiRlfKsnh-MswB_DoQIDnAYBSmroY3qParAK0NBxp0cYr06LZy8_9-Hmw"/>
+</div>
+</div>
+<div class="absolute top-2 right-2 opacity-10">
+<span class="material-symbols-outlined text-6xl">local_fire_department</span>
+</div>
+</div>
+<!-- Squirtle -->
+<div class="pokemon-card pokemon-card-water rounded-[24px] p-4 relative overflow-visible custom-shadow-l1 transition-all hover:scale-[1.02] active:scale-95">
+<div class="flex flex-col h-full justify-between">
+<div>
+<span class="font-label-lg text-label-lg text-on-surface-variant/70">#007</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Squirtle</h3>
+<div class="flex gap-1">
+<span class="type-chip-water text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">water_drop</span> Water
+                            </span>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<img alt="Squirtle" class="pokemon-sprite-float w-24 h-24 -mr-2 -mb-2" data-alt="A clean, high-definition 3D illustration of Squirtle, the water-type Pokémon. The artwork is characterized by smooth surfaces and soft specular highlights on its blue shell. It is presented in a playful stance, perfectly centered for a mobile Pokédex card interface. The background is a calming light blue, emphasizing the aquatic nature of the character." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC31QHAc45CwmHvZ_ZjCq0ujY5UBGzHmQ_DiG3KYAxe_CXql97rO2ZnMrNMqLBDR1whJSgQqwcwiSpKNy1zzebvNvowqqoogGrGInADhcxFIYm6z-5OdERQhw8DYEBNAqDZFTLD1ZaIG2ad_k1PWS9RaqCHmf4e54BriR04VitClIgjqMhpEVWUn5aveWJH3Pa5IwcA9a2GVIINHlFnI_2LaLmDfBe20c0j9WfeZGG7P1y7Bd4EzKiXSlzqQgla9JV-N93C00z-3W4x"/>
+</div>
+</div>
+<div class="absolute top-2 right-2 opacity-10">
+<span class="material-symbols-outlined text-6xl">water_drop</span>
+</div>
+</div>
+<!-- Pikachu -->
+<div class="pokemon-card pokemon-card-electric rounded-[24px] p-4 relative overflow-visible custom-shadow-l1 transition-all hover:scale-[1.02] active:scale-95">
+<div class="flex flex-col h-full justify-between">
+<div>
+<span class="font-label-lg text-label-lg text-on-surface-variant/70">#025</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Pikachu</h3>
+<div class="flex gap-1">
+<span class="type-chip-electric text-on-surface text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">bolt</span> Electric
+                            </span>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<img alt="Pikachu" class="pokemon-sprite-float w-24 h-24 -mr-2 -mb-2" data-alt="The iconic electric-type Pokémon Pikachu rendered in a beautiful 3D style with soft, tactile textures. The lighting is warm and bright, emphasizing its cheerful expression and red cheeks. The composition uses a soft yellow background that matches the character's energy and color palette, creating a cohesive and inviting visual for a high-end mobile application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1r1HwdNt11PlQ63_lOGoece0-Q1Rdm2aF13N2CnUucbCPWG5k8hk4s7TnhumHgpeUXx8urByKdYy_MEnHLn3Z5Yq7WnYtvEGhqyMxQAt9TTO_i7Xd3K1rHcRzqSYW-zDNz3J8PSbCVruhP48ogXN-hCWa07wRQRYrRI6cMxiu8hST_16_1rCuo7K42Lfz9BZmjFcWgZ2_rv8KiF5CeYk5l01fPYSXr5zOfEPG4Tfhw3R4Ggr4xkfCWSTntWZGtUBTamOyPiw0IlE5"/>
+</div>
+</div>
+<div class="absolute top-2 right-2 opacity-10">
+<span class="material-symbols-outlined text-6xl">bolt</span>
+</div>
+</div>
+<!-- Placeholder for more -->
+<div class="col-span-2 py-8 flex flex-col items-center justify-center opacity-40">
+<span class="material-symbols-outlined text-4xl mb-2">charging_station</span>
+<p class="font-label-lg text-label-lg">Scrolling for more data...</p>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-2xl flex items-center justify-center custom-shadow-l3 active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface dark:bg-inverse-surface shadow-[0_-4px_16px_rgba(0,0,0,0.05)] rounded-t-[24px] z-50">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container rounded-full px-5 py-1 hover:opacity-80 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-lg text-label-lg">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:opacity-80 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-lg text-label-lg">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:opacity-80 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-lg text-label-lg">Favorites</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:opacity-80 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-lg text-label-lg">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.pokemon-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // Future interaction: Navigate to Detail
+                console.log('Navigate to: ' + card.querySelector('h3').textContent);
+            });
+        });
+
+        // Search Bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+        });
+    </script>
+</body></html>

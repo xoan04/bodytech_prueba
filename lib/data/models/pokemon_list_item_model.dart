@@ -5,6 +5,7 @@ class PokemonListItemModel extends PokemonListItem {
     required super.id,
     required super.name,
     required super.imageUrl,
+    super.types = const [],
   });
 
   /// Formato crudo de la API PokeAPI (`results[]`).
@@ -25,6 +26,10 @@ class PokemonListItemModel extends PokemonListItem {
       id: json['id'] as int,
       name: json['name'] as String,
       imageUrl: json['imageUrl'] as String,
+      types: (json['types'] as List?)
+              ?.map((type) => type as String)
+              .toList(growable: false) ??
+          const [],
     );
   }
 
@@ -32,6 +37,7 @@ class PokemonListItemModel extends PokemonListItem {
         'id': id,
         'name': name,
         'imageUrl': imageUrl,
+        'types': types,
       };
 
   factory PokemonListItemModel.fromEntity(PokemonListItem item) {
@@ -39,6 +45,16 @@ class PokemonListItemModel extends PokemonListItem {
       id: item.id,
       name: item.name,
       imageUrl: item.imageUrl,
+      types: item.types,
+    );
+  }
+
+  PokemonListItemModel copyWithTypes(List<String> types) {
+    return PokemonListItemModel(
+      id: id,
+      name: name,
+      imageUrl: imageUrl,
+      types: types,
     );
   }
 }
