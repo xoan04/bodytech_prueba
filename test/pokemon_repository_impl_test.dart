@@ -1,0 +1,135 @@
+import 'package:bodytech/core/error/exceptions.dart';
+import 'package:bodytech/core/error/failures.dart';
+import 'package:bodytech/core/network/network_info.dart';
+import 'package:bodytech/data/datasources/local/pokemon_local_datasource.dart';
+import 'package:bodytech/data/datasources/remote/pokemon_remote_datasource.dart';
+import 'package:bodytech/data/repositories/pokemon_repository_impl.dart';
+import 'helpers/fixtures.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class MockPokemonRemoteDataSource extends Mock
+    implements PokemonRemoteDataSource {}
+
+class MockPokemonLocalDataSource extends Mock
+    implements PokemonLocalDataSource {}
+
+class MockNetworkInfo extends Mock implements NetworkInfo {}
+
+void main() {
+  late MockPokemonRemoteDataSource remote;
+  late MockPokemonLocalDataSource local;
+  late MockNetworkInfo networkInfo;
+  late PokemonRepositoryImpl repository;
+
+  setUp(() {
+    remote = MockPokemonRemoteDataSource();
+    local = MockPokemonLocalDataSource();
+    networkInfo = MockNetworkInfo();
+    repository = PokemonRepositoryImpl(
+      remoteDataSource: remote,
+      localDataSource: local,
+      networkInfo: networkInfo,
+    );
+  });
+
+  group('getPokemonList', () {
+    test('online sin cache guarda listado y retorna datos remotos', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => true);
+      when(() => remote.fetchPokemonList()).thenAnswer((_) async => testPokemonList);
+      when(() => local.hasListCache()).thenAnswer((_) async => false);
+      when(() => local.cacheList(testPokemonList)).thenAnswer((_) async {});
+
+      final result = await repository.getPokemonList();
+
+      expect(result, testPokemonList);
+      verify(() => local.cacheList(testPokemonList)).called(1);
+    });
+
+    test('online con cache no vuelve a guardar', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => true);
+      when(() => remote.fetchPokemonList()).thenAnswer((_) async => testPokemonList);
+      when(() => local.hasListCache()).thenAnswer((_) async => true);
+
+      await repository.getPokemonList();
+
+      verifyNever(() => local.cacheList(any()));
+    });
+
+    test('offline retorna datos cacheados', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => false);
+      when(() => local.getCachedList()).thenAnswer((_) async => testPokemonList);
+
+      final result = await repository.getPokemonList();
+
+      expect(result, testPokemonList);
+      verifyNever(() => remote.fetchPokemonList());
+    });
+
+    test('offline sin cache lanza NetworkFailure', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => false);
+      when(() => local.getCachedList()).thenThrow(CacheException('vacío'));
+
+      expect(
+        () => repository.getPokemonList(),
+        throwsA(isA<NetworkFailure>()),
+      );
+    });
+
+    test('online con error de servidor usa cache como fallback', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => true);
+      when(() => remote.fetchPokemonList()).thenThrow(ServerException('error'));
+      when(() => local.getCachedList()).thenAnswer((_) async => testPokemonList);
+
+      final result = await repository.getPokemonList();
+
+      expect(result, testPokemonList);
+    });
+  });
+
+  group('getPokemonDetail', () {
+    test('online guarda detalle en cache y lo retorna', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => true);
+      when(() => remote.fetchPokemonDetail(25))
+          .thenAnswer((_) async => testPokemonDetail);
+      when(() => local.cacheDetail(testPokemonDetail)).thenAnswer((_) async {});
+
+      final result = await repository.getPokemonDetail(25);
+
+      expect(result, testPokemonDetail);
+      verify(() => local.cacheDetail(testPokemonDetail)).called(1);
+    });
+
+    test('offline retorna detalle cacheado', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => false);
+      when(() => local.getCachedDetail(25))
+          .thenAnswer((_) async => testPokemonDetail);
+
+      final result = await repository.getPokemonDetail(25);
+
+      expect(result, testPokemonDetail);
+    });
+
+    test('offline sin detalle cacheado lanza NetworkFailure', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => false);
+      when(() => local.getCachedDetail(25)).thenAnswer((_) async => null);
+
+      expect(
+        () => repository.getPokemonDetail(25),
+        throwsA(isA<NetworkFailure>()),
+      );
+    });
+
+    test('online con error de servidor usa detalle cacheado', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => true);
+      when(() => remote.fetchPokemonDetail(25))
+          .thenThrow(ServerException('error'));
+      when(() => local.getCachedDetail(25))
+          .thenAnswer((_) async => testPokemonDetail);
+
+      final result = await repository.getPokemonDetail(25);
+
+      expect(result, testPokemonDetail);
+    });
+  });
+}

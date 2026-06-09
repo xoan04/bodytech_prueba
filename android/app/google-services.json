@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "24690014315",
+    "project_id": "bodytech-fadbc",
+    "storage_bucket": "bodytech-fadbc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:24690014315:android:5c47a71a28f476cb29992e",
+        "android_client_info": {
+          "package_name": "com.bodytech.bodytech"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBo1mZ5F3dBZjbtwROKGTuROOkKBTQ4E_4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

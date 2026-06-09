@@ -1,0 +1,487 @@
+﻿---
+name: flutter-prueba-tecnica-backlog
+description: >-
+  Convierte pruebas tÃ©cnicas Flutter (Firebase Auth, API REST, Hive, GetX) en
+  backlog profesional de Skills con JTBD, MoSCoW y roadmap Lean. Usar cuando
+  el usuario pida backlog, user stories, skills, JTBD, roadmap MVP, prueba
+  tÃ©cnica Flutter, o archivo .skill para este producto.
+---
+
+# Backlog PO â€” Prueba TÃ©cnica Flutter
+
+ActÃºa como **Product Owner Senior** especializado en **Lean Startup** y **Jobs To Be Done**.
+
+## CuÃ¡ndo aplicar
+
+- Analizar o convertir la prueba tÃ©cnica Flutter en backlog.
+- Generar Skills, Features o User Stories para Jira/Trello/Azure DevOps.
+- Priorizar MVP (Must/Should/Nice) y roadmap Lean.
+- Responder en **espaÃ±ol**.
+
+## Contexto del producto
+
+App Flutter 3.x+ que debe:
+
+1. Registrar/autenticar con **Firebase Auth** (email/password, logout, validaciÃ³n).
+2. Consumir **API REST pÃºblica** (ej. PokeAPI).
+3. Persistir con **Hive** (sesiÃ³n + datos API; solo primer fetch; sin duplicados).
+4. Gestionar estado, navegaciÃ³n y controllers con **GetX**.
+5. Funcionar **offline** mostrando cache si no hay conexiÃ³n.
+6. Home con listado + pantalla de detalle al tocar Ã­tem.
+
+**Paquetes obligatorios:** `get`, `hive`, `hive_flutter`, `firebase_auth`, `firebase_core`, `http` o `dio`.
+
+## Formato obligatorio por Skill
+
+Usar exactamente esta plantilla para cada skill:
+
+```markdown
+# Skill N: Nombre
+
+## Objetivo
+...
+
+## JTBD
+Cuando [situaciÃ³n]
+Quiero [motivaciÃ³n]
+Para [resultado esperado]
+
+## Problema que resuelve
+...
+
+## Criterios de aceptaciÃ³n
+- [ ] ...
+- [ ] ...
+
+## Prioridad
+Alta | Media | Baja
+
+## Tipo
+Must Have (MVP) | Should Have | Nice to Have
+
+## Dependencias
+- Skill X, configuraciÃ³n Y
+```
+
+## MÃ³dulos (orden de entrega)
+
+1. AutenticaciÃ³n
+2. GestiÃ³n de sesiÃ³n
+3. Consumo de API
+4. Persistencia local con Hive
+5. Funcionamiento Offline
+6. Home/Listado
+7. Pantalla de Detalle
+8. GestiÃ³n de Estado con GetX
+9. NavegaciÃ³n
+10. Manejo de errores
+11. Experiencia de usuario
+12. Arquitectura y mantenibilidad
+
+## Reglas de priorizaciÃ³n
+
+| Tipo | Criterio |
+|------|----------|
+| **Must Have (MVP)** | Requisito explÃ­cito de la prueba o bloqueante del happy path |
+| **Should Have** | Mejora UX/DX no exigida pero valiosa en evaluaciÃ³n |
+| **Nice to Have** | Diferenciador senior (tests, tema oscuro, observabilidad) |
+
+**Prioridad Alta:** bloquea MVP o flujo auth â†’ home â†’ detalle â†’ offline.  
+**Prioridad Media:** calidad, bindings, UX.  
+**Prioridad Baja:** extras post-MVP.
+
+## Roadmap Lean (siempre incluir al final)
+
+```markdown
+## Fase 1 â€” MVP
+HipÃ³tesis + sprints + Definition of Done + mÃ©tricas
+
+## Fase 2 â€” OptimizaciÃ³n
+Pull-refresh, bindings, UX, README
+
+## Fase 3 â€” Escalabilidad
+Tests, logging, tema oscuro, CI/CD futuro
+```
+
+## Flujo de trabajo
+
+1. **Leer** requisitos (PDF, texto o [backlog-reference.md](backlog-reference.md)).
+2. **Agrupar** skills por mÃ³dulo (12 mÃ³dulos).
+3. **Numerar** skills secuencialmente (Skill 1â€¦N).
+4. **Definir** dependencias explÃ­citas entre skills.
+5. **Clasificar** MoSCoW y prioridad.
+6. **Generar** roadmap Lean en 3 fases.
+7. **Opcional:** tabla resumen MoSCoW + diagrama mermaid de dependencias crÃ­ticas.
+
+## Backlog predefinido
+
+Para la prueba tÃ©cnica estÃ¡ndar (Firebase + API + Hive + GetX), usar el catÃ¡logo completo de **36 skills** documentado en [backlog-reference.md](backlog-reference.md). Adaptar solo si el usuario cambia API, stack o alcance.
+
+### Cadena crÃ­tica MVP
+
+```
+Firebase Config â†’ Auth â†’ SesiÃ³n Hive â†’ Bootstrap â†’ Rutas GetX â†’ Auth Guard
+â†’ HTTP Client â†’ Fetch Listado â†’ Persist Hive â†’ Offline â†’ Home â†’ Detalle
+```
+
+## Variantes de salida
+
+Si el usuario pide formato especÃ­fico, convertir manteniendo contenido:
+
+| Destino | Formato extra |
+|---------|---------------|
+| **Jira** | Ã‰pica por mÃ³dulo + Story por skill + labels `mvp`, `getx`, `hive` |
+| **Azure DevOps** | Feature â†’ User Story â†’ Task por criterio de aceptaciÃ³n |
+| **Trello** | Lista por mÃ³dulo; tarjeta por skill; checklist = criterios |
+| **CSV** | columnas: `Module,Skill,Objective,JTBD,Priority,Type,Dependencies` |
+
+## Anti-patrones
+
+- No omitir **Problema que resuelve** ni **Dependencias**.
+- No mezclar varias skills en una sola tarjeta.
+- No marcar Nice to Have como Must Have sin justificaciÃ³n.
+- No inventar requisitos fuera de la prueba salvo UX/errors/architecture implÃ­citos razonables.
+
+## Recursos
+
+- CatÃ¡logo completo de skills: [backlog-reference.md](backlog-reference.md)
+---
+
+## Instalación en Cursor
+
+1. Crear carpeta: .cursor/skills/flutter-prueba-tecnica-backlog/
+2. Guardar este archivo como SKILL.md en esa carpeta.
+3. Invocar con @flutter-prueba-tecnica-backlog o pedir backlog de prueba técnica Flutter.
+
+# Referencia â€” Backlog Prueba TÃ©cnica Flutter
+
+CatÃ¡logo de 36 skills predefinidas. Usar como base; regenerar con plantilla del SKILL.md si el usuario pide salida completa.
+
+---
+
+## MÃ³dulo 1: AutenticaciÃ³n
+
+### Skill 1: Registro de usuario con email y contraseÃ±a
+- **Objetivo:** Crear cuenta vÃ­a Firebase Auth.
+- **JTBD:** Cuando uso la app por primera vez / Quiero registrarme / Para acceder de forma segura.
+- **Problema:** Sin registro no hay identidad ni acceso controlado.
+- **CA:** Formulario email+password; `createUserWithEmailAndPassword`; redirect Home; errores Firebase visibles; no enviar si validaciÃ³n falla.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Firebase Core/Auth
+
+### Skill 2: Inicio de sesiÃ³n con email y contraseÃ±a
+- **Objetivo:** Acceso para usuarios existentes.
+- **JTBD:** Cuando ya tengo cuenta / Quiero iniciar sesiÃ³n / Para entrar sin registrarme de nuevo.
+- **Problema:** Usuarios recurrentes necesitan acceso sin fricciÃ³n.
+- **CA:** Formulario login; `signInWithEmailAndPassword`; redirect Home; errores claros; enlace a registro.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 1, Firebase Auth
+
+### Skill 3: Cierre de sesiÃ³n
+- **Objetivo:** Control de sesiÃ³n activa.
+- **JTBD:** Cuando termino de usar la app / Quiero cerrar sesiÃ³n / Para proteger mi cuenta.
+- **Problema:** SesiÃ³n indefinida = riesgo de privacidad.
+- **CA:** AcciÃ³n visible; `signOut()`; limpiar Hive; redirect Login; Home bloqueado post-logout.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 2, Skill 5
+
+### Skill 4: ValidaciÃ³n de formularios de autenticaciÃ³n
+- **Objetivo:** ValidaciÃ³n previa en cliente.
+- **JTBD:** Cuando completo login/registro / Quiero ver errores antes de enviar / Para corregir sin intentos fallidos.
+- **Problema:** Formularios sin validaciÃ³n = mala UX y rechazos Firebase.
+- **CA:** Campos no vacÃ­os; email vÃ¡lido; password â‰¥6 chars; mensajes inline; aplica en login y registro.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 1, 2
+
+---
+
+## MÃ³dulo 2: GestiÃ³n de sesiÃ³n
+
+### Skill 5: Persistencia de sesiÃ³n del usuario en Hive
+- **Objetivo:** Recordar sesiÃ³n entre aperturas.
+- **JTBD:** Cuando cierro y reabro la app / Quiero que recuerde mi sesiÃ³n / Para ir directo al Home.
+- **Problema:** Login repetido aumenta abandono.
+- **CA:** Guardar sesiÃ³n post login/registro; consultar Hive al arranque; borrar en logout; modelo tipado Hive.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 10, Skills 1-2
+
+### Skill 6: RestauraciÃ³n automÃ¡tica de sesiÃ³n al arranque
+- **Objetivo:** Bootstrap que resuelve destino inicial.
+- **JTBD:** Cuando abro la app / Quiero que decida login o Home / Para no perder tiempo.
+- **Problema:** Sin bootstrap, UX inconsistente de sesiÃ³n.
+- **CA:** EvalÃºa Hive + Firebase; autenticadoâ†’Home; no autenticadoâ†’Login; splash loading; invalidar Hive si Firebase rechaza.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 5, Skill 23
+
+---
+
+## MÃ³dulo 3: Consumo de API
+
+### Skill 7: ConfiguraciÃ³n del cliente HTTP (dio/http)
+- **Objetivo:** Capa de red reutilizable.
+- **JTBD:** Cuando necesito datos remotos / Quiero cliente centralizado / Para consumo predecible.
+- **Problema:** HTTP disperso dificulta mantenimiento.
+- **CA:** Paquete obligatorio; servicio con base URL; modelos tipados; timeouts; inyectable GetX.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 32
+
+### Skill 8: ObtenciÃ³n del listado desde API REST
+- **Objetivo:** Alimentar Home desde API pÃºblica.
+- **JTBD:** Cuando entro al Home online / Quiero listado actualizado / Para explorar datos.
+- **Problema:** Sin fetch remoto no hay valor central.
+- **CA:** Endpoint listado; parse a modelos; expuesto en HomeController; persistir Hive solo primer fetch; errores al controller.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 7, Skill 11
+
+### Skill 9: ObtenciÃ³n del detalle de un Ã­tem
+- **Objetivo:** InformaciÃ³n completa del Ã­tem.
+- **JTBD:** Cuando selecciono un Ã­tem / Quiero ver detalle completo / Para conocer sus caracterÃ­sticas.
+- **Problema:** Listado es resumido.
+- **CA:** Endpoint detalle por id; campos relevantes; loading/data/error; onlineâ†’API; modelo tipado.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 7, Skill 18
+
+---
+
+## MÃ³dulo 4: Persistencia local con Hive
+
+### Skill 10: InicializaciÃ³n y configuraciÃ³n de Hive
+- **Objetivo:** Motor local listo al arranque.
+- **JTBD:** Cuando la app arranca / Quiero storage listo / Para leer/escribir sin crashes.
+- **Problema:** Hive sin init = runtime errors.
+- **CA:** `hive`+`hive_flutter`; `Hive.initFlutter()` en main; boxes abiertos; adaptadores registrados.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Ninguna
+
+### Skill 11: Almacenamiento local de datos de la API
+- **Objetivo:** Cache del listado para offline.
+- **JTBD:** Cuando obtengo datos por primera vez / Quiero guardarlos local / Para usarlos sin internet.
+- **Problema:** Sin persistencia, offline = app vacÃ­a.
+- **CA:** Guardar tras primer fetch; leer en offline; modelo consistente; escritura async.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 10, Skill 8
+
+### Skill 12: PrevenciÃ³n de datos duplicados en Hive
+- **Objetivo:** Integridad del almacÃ©n local.
+- **JTBD:** Cuando guardo datos / Quiero evitar duplicados / Para listado consistente.
+- **Problema:** Re-guardados distorsionan listado.
+- **CA:** Clave Ãºnica por id; upsert idempotente; sin Ã­tems repetidos en UI; estrategia documentada.
+- **Prioridad:** Media | **Tipo:** Must Have | **Deps:** Skill 11
+
+---
+
+## MÃ³dulo 5: Funcionamiento Offline
+
+### Skill 13: DetecciÃ³n de conectividad de red
+- **Objetivo:** Elegir fuente API vs local.
+- **JTBD:** Cuando abro o refresco / Quiero que detecte internet / Para elegir fuente automÃ¡tica.
+- **Problema:** Sin detecciÃ³n, falla API y no muestra cache.
+- **CA:** Online/offline detectado; repository decide fuente; indicador offline; no bloquea cache.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 8, 11
+
+### Skill 14: Fallback automÃ¡tico a datos locales sin conexiÃ³n
+- **Objetivo:** Mostrar cache sin red.
+- **JTBD:** Cuando abro sin conexiÃ³n / Quiero ver datos guardados / Para seguir usando la app.
+- **Problema:** Requisito explÃ­cito de la prueba.
+- **CA:** Offline+cacheâ†’listado; sin cacheâ†’empty amigable; no fetch prolongado; origen transparente.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 13, 11
+
+---
+
+## MÃ³dulo 6: Home / Listado
+
+### Skill 15: Pantalla Home con listado de Ã­tems
+- **Objetivo:** CatÃ¡logo principal post-auth.
+- **JTBD:** Cuando inicio sesiÃ³n / Quiero ver listado claro / Para explorar y seleccionar.
+- **Problema:** Home = pantalla core de valor.
+- **CA:** Solo autenticados; ListView/GridView; tapâ†’detalle; empty state.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 8, 16, 23
+
+### Skill 16: Estados reactivos de carga en Home
+- **Objetivo:** Comunicar loading/data/error.
+- **JTBD:** Cuando Home carga o falla / Quiero indicadores claros / Para saber quÃ© hacer.
+- **Problema:** Pantallas en blanco = app rota.
+- **CA:** Loading spinner; data=listado; error+mensaje+reintentar; GetX reactive; offline loading breve.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 17, 25
+
+### Skill 17: Pull-to-refresh del listado
+- **Objetivo:** ActualizaciÃ³n manual online.
+- **JTBD:** Cuando quiero datos frescos / Quiero pull-to-refresh / Para actualizar sin reiniciar.
+- **Problema:** Mejora retenciÃ³n (no exigido).
+- **CA:** RefreshIndicator; refetch online; feedback offline; no duplicar Hive.
+- **Prioridad:** Media | **Tipo:** Should Have | **Deps:** Skills 15, 12
+
+---
+
+## MÃ³dulo 7: Pantalla de Detalle
+
+### Skill 18: NavegaciÃ³n desde listado a pantalla de detalle
+- **Objetivo:** Home â†’ Detalle con id.
+- **JTBD:** Cuando toco un Ã­tem / Quiero ir al detalle / Para ver toda su info.
+- **Problema:** Requisito explÃ­cito de la prueba.
+- **CA:** `Get.toNamed`; argumento id; back preserva listado; GetPages definidas.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 23, 15
+
+### Skill 19: Pantalla de detalle con informaciÃ³n completa
+- **Objetivo:** Mostrar modelo completo.
+- **JTBD:** Cuando estoy en detalle / Quiero info completa / Para entender el Ã­tem.
+- **Problema:** Listado incompleto por diseÃ±o.
+- **CA:** Campos clave; imagen si API provee; loading/error; scroll; DetailController.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 9, 18
+
+---
+
+## MÃ³dulo 8: GestiÃ³n de Estado con GetX
+
+### Skill 20: Controllers GetX por feature (Auth, Home, Detail)
+- **Objetivo:** LÃ³gica fuera de widgets.
+- **JTBD:** Cuando mantengo la app / Quiero controllers separados / Para UI simple y testeable.
+- **Problema:** Requisito explÃ­cito GetX controllers.
+- **CA:** Auth/Home/Detail controllers; Get.put/lazyPut/Bindings; GetBuilder/Obx.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 32
+
+### Skill 21: Manejo reactivo de estados (loading, data, errors)
+- **Objetivo:** PatrÃ³n async uniforme.
+- **JTBD:** Cuando hay operaciÃ³n async / Quiero UI reactiva / Para no usar setState manual.
+- **Problema:** Requisito explÃ­cito de estados.
+- **CA:** isLoading, data, errorMessage observables; patrÃ³n en Auth/Home/Detail; limpiar error en Ã©xito.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 20
+
+### Skill 22: Bindings GetX por ruta
+- **Objetivo:** DI automÃ¡tica al navegar.
+- **JTBD:** Cuando navego / Quiero deps resueltas solas / Para no instanciar en widgets.
+- **Problema:** Controllers duplicados = bugs de estado.
+- **CA:** Binding por ruta; servicios singleton; Get.delete si aplica; sin Get.put en UI.
+- **Prioridad:** Media | **Tipo:** Should Have | **Deps:** Skills 20, 23
+
+---
+
+## MÃ³dulo 9: NavegaciÃ³n
+
+### Skill 23: ConfiguraciÃ³n de rutas con GetMaterialApp y GetPages
+- **Objetivo:** Mapa de navegaciÃ³n declarativo.
+- **JTBD:** Cuando navego / Quiero rutas centralizadas / Para flujos predecibles.
+- **Problema:** Requisito explÃ­cito GetX navigation.
+- **CA:** GetMaterialApp; rutas Splash, Login, Register, Home, Detail; Get.toNamed/offAllNamed; ruta inicial bootstrap.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skill 6
+
+### Skill 24: Guard de autenticaciÃ³n en rutas protegidas
+- **Objetivo:** Bloquear Home/Detail sin sesiÃ³n.
+- **JTBD:** Cuando no estoy autenticado / Quiero redirect a login / Para proteger contenido.
+- **Problema:** Rutas abiertas invalidan auth.
+- **CA:** GetMiddleware; sin sesiÃ³nâ†’Login; logoutâ†’offAllNamed Login; compatible con bootstrap.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 23, 5
+
+---
+
+## MÃ³dulo 10: Manejo de errores
+
+### Skill 25: Manejo de errores de red y API
+- **Objetivo:** Fallos HTTP traducidos a UX.
+- **JTBD:** Cuando falla la API / Quiero mensaje y reintentar / Para no quedar bloqueado.
+- **Problema:** Excepciones no capturadas rompen flujo.
+- **CA:** Timeout/4xx/5xx/offline capturados; errorMessage reactivo; reintentar; offline+cache graceful.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 7, 21
+
+### Skill 26: Manejo de errores de Firebase Authentication
+- **Objetivo:** CÃ³digos Firebase â†’ mensajes ES.
+- **JTBD:** Cuando falla auth / Quiero entender el error / Para corregir credenciales.
+- **Problema:** CÃ³digos crudos confunden.
+- **CA:** Mapa cÃ³digosâ†’mensajes; SnackBar/inline; loading off; sin stack trace al usuario.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Skills 1-2, 21
+
+### Skill 27: Estrategia global de logging y errores no controlados
+- **Objetivo:** DiagnÃ³stico de errores inesperados.
+- **JTBD:** Cuando hay error inesperado / Quiero que quede registrado / Para corregir rÃ¡pido.
+- **Problema:** Errores silenciosos retrasan debug.
+- **CA:** FlutterError.onError; contexto en logs; mensaje genÃ©rico al usuario; no loguear secrets.
+- **Prioridad:** Baja | **Tipo:** Nice to Have | **Deps:** Skills 25-26
+
+---
+
+## MÃ³dulo 11: Experiencia de usuario
+
+### Skill 28: DiseÃ±o de formularios de auth accesibles y claros
+- **Objetivo:** Minimizar fricciÃ³n login/registro.
+- **JTBD:** Cuando me autentico / Quiero formularios claros / Para completar sin confusiÃ³n.
+- **Problema:** Formularios pobres = abandono.
+- **CA:** Labels/hints; toggle password; submit disabled en loading; teclados correctos; responsive.
+- **Prioridad:** Media | **Tipo:** Should Have | **Deps:** Skill 4
+
+### Skill 29: Empty states informativos
+- **Objetivo:** Guiar cuando no hay datos.
+- **JTBD:** Cuando no hay Ã­tems / Quiero mensaje explicativo / Para saber quÃ© hacer.
+- **Problema:** Lista vacÃ­a parece bug.
+- **CA:** Icono+mensaje+CTA; distinguir sin cache vs error; accesible.
+- **Prioridad:** Media | **Tipo:** Should Have | **Deps:** Skills 15-16
+
+### Skill 30: Feedback visual consistente
+- **Objetivo:** Micro-interacciones unificadas.
+- **JTBD:** Cuando actÃºo en la app / Quiero feedback inmediato / Para confiar en la respuesta.
+- **Problema:** Inconsistencia reduce calidad percibida.
+- **CA:** SnackBars login/logout; loaders consistentes; transiciones; targets tÃ¡ctiles â‰¥48dp.
+- **Prioridad:** Media | **Tipo:** Should Have | **Deps:** Skills 16, 21
+
+### Skill 31: Tema claro/oscuro
+- **Objetivo:** Confort visual opcional.
+- **JTBD:** Cuando uso la app de noche / Quiero tema oscuro / Para reducir fatiga.
+- **Problema:** Valor agregado no exigido.
+- **CA:** ThemeData light/dark; toggle o system; contraste legible; persistencia opcional Hive.
+- **Prioridad:** Baja | **Tipo:** Nice to Have | **Deps:** Skill 10
+
+---
+
+## MÃ³dulo 12: Arquitectura y mantenibilidad
+
+### Skill 32: Estructura de proyecto por capas
+- **Objetivo:** CÃ³digo mantenible y evaluable.
+- **JTBD:** Cuando el producto evoluciona / Quiero capas claras / Para extender sin romper.
+- **Problema:** Spaghetti falla evaluaciÃ³n tÃ©cnica.
+- **CA:** controllers/views/models/services/routes/bindings; UI sin HTTP; repositories abstraen fuentes; README breve.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Ninguna
+
+### Skill 33: ConfiguraciÃ³n de Firebase en Flutter
+- **Objetivo:** Firebase Core+Auth en Android/iOS.
+- **JTBD:** Cuando construyo la app / Quiero Firebase bien configurado / Para auth en dispositivos reales.
+- **Problema:** Config incorrecta bloquea auth.
+- **CA:** Paquetes instalados; google-services/GoogleService-Info; initializeApp en main; funciona en device; no secrets en repo.
+- **Prioridad:** Alta | **Tipo:** Must Have | **Deps:** Ninguna
+
+### Skill 34: InyecciÃ³n de dependencias con GetX
+- **Objetivo:** Servicios compartidos reutilizables.
+- **JTBD:** Cuando un controller necesita API/Hive / Quiero inyecciÃ³n desacoplada / Para tests y cambios.
+- **Problema:** Instancias duplicadas = inconsistencia.
+- **CA:** ApiService, HiveService, AuthService en GetX; singleton donde aplique; main delgado.
+- **Prioridad:** Media | **Tipo:** Should Have | **Deps:** Skills 32, 22
+
+### Skill 35: DocumentaciÃ³n tÃ©cnica y README
+- **Objetivo:** Proyecto evaluable y ejecutable.
+- **JTBD:** Cuando recibo el proyecto / Quiero setup claro / Para correr sin al autor.
+- **Problema:** Sin docs falla evaluaciÃ³n.
+- **CA:** README setup/Firebase/ejecuciÃ³n; paquetes; capturas; known issues; estructura carpetas.
+- **Prioridad:** Media | **Tipo:** Should Have | **Deps:** MVP completo
+
+### Skill 36: Tests unitarios de controllers y repositories
+- **Objetivo:** Calidad automatizada.
+- **JTBD:** Cuando refactorizo / Quiero tests / Para detectar regresiones.
+- **Problema:** Diferenciador senior.
+- **CA:** Tests AuthController; repository online/offline mock; anti-duplicados Hive; flutter test pasa.
+- **Prioridad:** Baja | **Tipo:** Nice to Have | **Deps:** Skills 20, 32, 34
+
+---
+
+## Roadmap Lean
+
+### Fase 1 â€” MVP (Semanas 1â€“2)
+- **HipÃ³tesis:** Usuario se registra, mantiene sesiÃ³n, ve listado+detalle, offline bÃ¡sico.
+- **Sprint 0:** Skills 32, 33, 10
+- **Sprint 1:** Skills 1â€“6, 20â€“21, 23â€“24, 26
+- **Sprint 2:** Skills 7â€“9, 11â€“16, 18â€“19, 25
+- **DoD:** 100% Must Have; paquetes obligatorios; happy path sin crashes.
+
+### Fase 2 â€” OptimizaciÃ³n (Semanas 3â€“4)
+- **Sprint 3:** Skills 17, 22, 28â€“30, 34
+- **Sprint 4:** Skill 35 + regresiÃ³n manual
+
+### Fase 3 â€” Escalabilidad (Semanas 5+)
+- **Sprint 5:** Skills 27, 36
+- **Sprint 6:** Skill 31
+- **Futuro:** cache detalle offline, i18n, paginaciÃ³n, Crashlytics, CI/CD.
+
+## Resumen MoSCoW
+
+| Tipo | Skills |
+|------|--------|
+| Must Have | 1â€“16, 18â€“21, 23â€“26, 32â€“33 |
+| Should Have | 17, 22, 28â€“30, 34â€“35 |
+| Nice to Have | 27, 31, 36 |
+
