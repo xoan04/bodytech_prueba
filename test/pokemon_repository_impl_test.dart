@@ -4,6 +4,7 @@ import 'package:bodytech/core/network/network_info.dart';
 import 'package:bodytech/data/datasources/local/pokemon_local_datasource.dart';
 import 'package:bodytech/data/datasources/remote/pokemon_remote_datasource.dart';
 import 'package:bodytech/data/repositories/pokemon_repository_impl.dart';
+import 'package:bodytech/data/models/pokemon_list_item_model.dart';
 import 'helpers/fixtures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -50,10 +51,32 @@ void main() {
       when(() => networkInfo.isConnected).thenAnswer((_) async => true);
       when(() => remote.fetchPokemonList()).thenAnswer((_) async => testPokemonList);
       when(() => local.hasListCache()).thenAnswer((_) async => true);
+      when(() => local.getCachedList()).thenAnswer((_) async => testPokemonList);
 
       await repository.getPokemonList();
 
       verifyNever(() => local.cacheList(any()));
+    });
+
+    test('online migra cache antigua sin tipos', () async {
+      const legacyList = [
+        PokemonListItemModel(
+          id: 1,
+          name: 'bulbasaur',
+          imageUrl: 'https://example.com/1.png',
+        ),
+      ];
+
+      when(() => networkInfo.isConnected).thenAnswer((_) async => true);
+      when(() => remote.fetchPokemonList()).thenAnswer((_) async => testPokemonList);
+      when(() => local.hasListCache()).thenAnswer((_) async => true);
+      when(() => local.getCachedList()).thenAnswer((_) async => legacyList);
+      when(() => local.cacheList(testPokemonList)).thenAnswer((_) async {});
+
+      final result = await repository.getPokemonList();
+
+      expect(result, testPokemonList);
+      verify(() => local.cacheList(testPokemonList)).called(1);
     });
 
     test('offline retorna datos cacheados', () async {
@@ -84,6 +107,43 @@ void main() {
       final result = await repository.getPokemonList();
 
       expect(result, testPokemonList);
+    });
+  });
+
+  group('enrichListItemsWithTypes', () {
+    test('online enriquece items con tipos', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => true);
+      when(() => remote.enrichListItemsWithTypes(any()))
+          .thenAnswer((_) async => testPokemonList);
+
+      final result = await repository.enrichListItemsWithTypes(
+        const [
+          PokemonListItemModel(
+            id: 1,
+            name: 'bulbasaur',
+            imageUrl: 'https://example.com/1.png',
+          ),
+        ],
+      );
+
+      expect(result, testPokemonList);
+    });
+
+    test('offline retorna items sin modificar', () async {
+      when(() => networkInfo.isConnected).thenAnswer((_) async => false);
+
+      const basic = [
+        PokemonListItemModel(
+          id: 1,
+          name: 'bulbasaur',
+          imageUrl: 'https://example.com/1.png',
+        ),
+      ];
+
+      final result = await repository.enrichListItemsWithTypes(basic);
+
+      expect(result, basic);
+      verifyNever(() => remote.enrichListItemsWithTypes(any()));
     });
   });
 

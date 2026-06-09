@@ -1,3 +1,5 @@
+import 'package:bodytech/core/theme/app_colors.dart';
+import 'package:bodytech/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 /// Loader animado estilo Pokéball (rotación + pulso).
@@ -5,11 +7,13 @@ class PokeballLoader extends StatefulWidget {
   const PokeballLoader({
     this.size = 56,
     this.message,
+    this.light = false,
     super.key,
   });
 
   final double size;
   final String? message;
+  final bool light;
 
   @override
   State<PokeballLoader> createState() => _PokeballLoaderState();
@@ -52,17 +56,19 @@ class _PokeballLoaderState extends State<PokeballLoader>
           },
           child: CustomPaint(
             size: Size(widget.size, widget.size),
-            painter: const _PokeballPainter(),
+            painter: _PokeballPainter(light: widget.light),
           ),
         ),
         if (widget.message != null) ...[
           const SizedBox(height: 16),
           Text(
             widget.message!,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.grey.shade600,
-                  fontWeight: FontWeight.w500,
-                ),
+            style: AppTextStyles.bodyMd.copyWith(
+              color: widget.light
+                  ? AppColors.onPrimary.withValues(alpha: 0.9)
+                  : AppColors.onSurfaceVariant,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ],
       ],
@@ -71,17 +77,25 @@ class _PokeballLoaderState extends State<PokeballLoader>
 }
 
 class _PokeballPainter extends CustomPainter {
-  const _PokeballPainter();
+  const _PokeballPainter({this.light = false});
+
+  final bool light;
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2;
 
-    final topPaint = Paint()..color = const Color(0xFFEE1515);
-    final bottomPaint = Paint()..color = Colors.white;
+    final topPaint = Paint()
+      ..color = light ? Colors.white : const Color(0xFFEE1515);
+    final bottomPaint = Paint()
+      ..color = light
+          ? Colors.white.withValues(alpha: 0.35)
+          : Colors.white;
     final strokePaint = Paint()
-      ..color = const Color(0xFF222224)
+      ..color = light
+          ? Colors.white.withValues(alpha: 0.8)
+          : const Color(0xFF222224)
       ..style = PaintingStyle.stroke
       ..strokeWidth = size.width * 0.04;
 
@@ -107,15 +121,23 @@ class _PokeballPainter extends CustomPainter {
     );
 
     final buttonRadius = radius * 0.22;
-    canvas.drawCircle(center, buttonRadius, Paint()..color = Colors.white);
+    canvas.drawCircle(
+      center,
+      buttonRadius,
+      Paint()..color = light ? Colors.white.withValues(alpha: 0.5) : Colors.white,
+    );
     canvas.drawCircle(center, buttonRadius, strokePaint);
     canvas.drawCircle(
       center,
       buttonRadius * 0.55,
-      Paint()..color = const Color(0xFF222224),
+      Paint()
+        ..color = light
+            ? Colors.white.withValues(alpha: 0.9)
+            : const Color(0xFF222224),
     );
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _PokeballPainter oldDelegate) =>
+      oldDelegate.light != light;
 }

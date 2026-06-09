@@ -3,6 +3,7 @@ import 'package:bodytech/core/error/failures.dart';
 import 'package:bodytech/core/network/network_info.dart';
 import 'package:bodytech/data/datasources/local/pokemon_local_datasource.dart';
 import 'package:bodytech/data/datasources/remote/pokemon_remote_datasource.dart';
+import 'package:bodytech/data/models/pokemon_list_item_model.dart';
 import 'package:bodytech/domain/entities/pokemon_detail.dart';
 import 'package:bodytech/domain/entities/pokemon_list_item.dart';
 import 'package:bodytech/domain/repositories/pokemon_repository.dart';
@@ -34,6 +35,12 @@ class PokemonRepositoryImpl implements PokemonRepository {
         final hasCache = await _local.hasListCache();
         if (!hasCache) {
           await _local.cacheList(remoteList);
+        } else {
+          final cached = await _local.getCachedList();
+          final needsTypeMigration = cached.any((item) => item.types.isEmpty);
+          if (needsTypeMigration) {
+            await _local.cacheList(remoteList);
+          }
         }
         return remoteList;
       } on ServerException {
@@ -57,6 +64,32 @@ class PokemonRepositoryImpl implements PokemonRepository {
       }
       throw const ServerFailure('No se pudo obtener el listado');
     }
+  }
+
+  @override
+  Future<List<PokemonListItem>> enrichListItemsWithTypes(
+    List<PokemonListItem> items,
+  ) async {
+    if (items.isEmpty) return const [];
+
+    final connected = await _networkInfo.isConnected;
+    if (!connected) return items;
+
+    try {
+      final models = items
+          .map(PokemonListItemModel.fromEntity)
+          .toList(growable: false);
+      return _remote.enrichListItemsWithTypes(models);
+    } on ServerException {
+      return items;
+    }
+  }
+
+  @override
+  Future<void> savePokemonList(List<PokemonListItem> items) async {
+    await _local.cacheList(
+      items.map(PokemonListItemModel.fromEntity).toList(),
+    );
   }
 
   @override

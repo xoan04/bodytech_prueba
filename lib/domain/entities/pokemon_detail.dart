@@ -1,3 +1,5 @@
+import 'package:bodytech/domain/entities/pokemon_move.dart';
+
 class PokemonStat {
   const PokemonStat({
     required this.name,
@@ -17,6 +19,7 @@ class PokemonDetail {
     required this.weight,
     required this.types,
     required this.stats,
+    required this.moves,
   });
 
   final int id;
@@ -26,4 +29,5 @@ class PokemonDetail {
   final int weight;
   final List<String> types;
   final List<PokemonStat> stats;
+  final List<PokemonMove> moves;
 }

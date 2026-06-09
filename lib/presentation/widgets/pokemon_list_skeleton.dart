@@ -2,48 +2,36 @@ import 'package:bodytech/presentation/widgets/shimmer_box.dart';
 import 'package:flutter/material.dart';
 
 class PokemonListSkeleton extends StatelessWidget {
-  const PokemonListSkeleton({this.itemCount = 8, super.key});
+  const PokemonListSkeleton({this.itemCount = 10, super.key});
 
   final int itemCount;
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      padding: const EdgeInsets.all(12),
+    return GridView.builder(
+      padding: const EdgeInsets.all(20),
       physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 16,
+        crossAxisSpacing: 16,
+        childAspectRatio: 0.82,
+      ),
       itemCount: itemCount,
-      separatorBuilder: (_, __) => const SizedBox(height: 8),
-      itemBuilder: (_, __) => const _PokemonListSkeletonTile(),
+      itemBuilder: (_, __) => const _GridSkeletonCard(),
     );
   }
 }
 
-class _PokemonListSkeletonTile extends StatelessWidget {
-  const _PokemonListSkeletonTile();
+class _GridSkeletonCard extends StatelessWidget {
+  const _GridSkeletonCard();
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Row(
-          children: [
-            ShimmerBox(width: 48, height: 48, borderRadius: 24),
-            const SizedBox(width: 16),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ShimmerBox(width: 120, height: 16, borderRadius: 4),
-                  SizedBox(height: 8),
-                  ShimmerBox(width: 48, height: 12, borderRadius: 4),
-                ],
-              ),
-            ),
-            const ShimmerBox(width: 24, height: 24, borderRadius: 4),
-          ],
-        ),
-      ),
+    return const ShimmerBox(
+      width: double.infinity,
+      height: double.infinity,
+      borderRadius: 24,
     );
   }
 }
