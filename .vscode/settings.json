@@ -1,0 +1,18 @@
+{
+  "files.exclude": {
+    "**/build": true,
+    "**/.dart_tool": true
+  },
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/.dart_tool/**": true
+  },
+  "search.exclude": {
+    "**/build": true,
+    "**/.dart_tool": true
+  },
+  "C_Cpp.exclusionPolicy": "checkFolders",
+  "C_Cpp.default.excludePath": [
+    "${workspaceFolder}/build/**"
+  ]
+}

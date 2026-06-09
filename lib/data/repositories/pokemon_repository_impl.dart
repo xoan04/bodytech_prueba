@@ -8,9 +8,9 @@ import 'package:bodytech/domain/entities/pokemon_list_item.dart';
 import 'package:bodytech/domain/repositories/pokemon_repository.dart';
 
 /// Estrategia offline-first:
-/// - Online: consulta API; persiste en Hive solo si no existe cache previa.
+/// - Listado online: consulta API; persiste en Hive solo si no existe cache previa.
+/// - Detalle: lee Hive si existe; si no, consulta API y persiste (clave `detail_{id}`).
 /// - Offline: lee desde Hive.
-/// - Detalle: cache por id sin duplicados (clave `detail_{id}`).
 class PokemonRepositoryImpl implements PokemonRepository {
   PokemonRepositoryImpl({
     required PokemonRemoteDataSource remoteDataSource,
@@ -61,37 +61,30 @@ class PokemonRepositoryImpl implements PokemonRepository {
 
   @override
   Future<PokemonDetail> getPokemonDetail(int id) async {
+    final cached = await _tryGetCachedDetail(id);
+    if (cached != null) return cached;
+
     final connected = await _networkInfo.isConnected;
-
-    if (connected) {
-      try {
-        final detail = await _remote.fetchPokemonDetail(id);
-        await _local.cacheDetail(detail);
-        return detail;
-      } on ServerException {
-        return _loadDetailFromCacheOrFail(id, offline: false);
-      }
-    }
-
-    return _loadDetailFromCacheOrFail(id, offline: true);
-  }
-
-  Future<PokemonDetail> _loadDetailFromCacheOrFail(
-    int id, {
-    required bool offline,
-  }) async {
-    try {
-      final cached = await _local.getCachedDetail(id);
-      if (cached != null) return cached;
-    } on CacheException {
-      // Cache corrupta: continuar hacia error controlado.
-    }
-
-    if (offline) {
+    if (!connected) {
       throw const NetworkFailure(
         'Sin conexión y el detalle no está disponible offline',
       );
     }
-    throw const ServerFailure('No se pudo obtener el detalle');
+
+    try {
+      final detail = await _remote.fetchPokemonDetail(id);
+      await _local.cacheDetail(detail);
+      return detail;
+    } on ServerException {
+      throw const ServerFailure('No se pudo obtener el detalle');
+    }
+  }
+
+  Future<PokemonDetail?> _tryGetCachedDetail(int id) async {
+    try {
+      return await _local.getCachedDetail(id);
+    } on CacheException {
+      return null;
+    }
   }
 }
